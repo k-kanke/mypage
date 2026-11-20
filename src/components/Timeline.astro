@@ -11,7 +11,7 @@ const formatRange = (item) => {
 
 <section class="card timeline">
 	<h2>{title}</h2>
-	<ol class="timeline-list">
+	<ol class="timeline-list" tabindex="0" aria-label={title}>
 		{items.map((item) => (
 			<li>
 				<div class="timeline-axis" aria-hidden="true"><span></span></div>
@@ -48,7 +48,8 @@ const formatRange = (item) => {
 </section>
 
 <style>
- .timeline-list { list-style: none; margin: 0; padding: 0; width: 88%; }
+ .timeline-list { list-style: none; margin: 0; padding: 0 12px 0 0; width: 88%; max-height: 520px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+ .timeline-list:focus-visible { outline: 2px solid #777777; outline-offset: 4px; border-radius: 8px; }
  .timeline-list > li { display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: 24px; align-items: stretch; padding: 0; }
  .timeline-axis { grid-column: 1; grid-row: 1; position: relative; }
  .timeline-axis::before { content: ''; position: absolute; left: 5px; top: 22px; bottom: -22px; width: 2px; background: #777777; }
@@ -79,7 +80,7 @@ const formatRange = (item) => {
   .link-preview { flex-direction: column; }
   .link-preview img { width: 100%; height: 140px; }
   .link-preview-text { padding: 0 10px 8px; }
-  .timeline-list { width: 100%; }
+  .timeline-list { width: 100%; max-height: 480px; padding-right: 8px; }
   .timeline-list > li { column-gap: 16px; }
   .experience-body { padding: 8px 10px; }
  }
