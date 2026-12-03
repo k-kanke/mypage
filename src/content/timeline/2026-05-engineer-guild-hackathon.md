@@ -1,4 +1,5 @@
 ---
+category: community
 lang: ja
 title: Engineer Guild Hackathon 2026 presented by Mercari 優勝
 from: "2026.05"

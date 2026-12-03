@@ -1,4 +1,5 @@
 ---
+category: community
 lang: ja
 title: CloudNative Days Winter 2026
 role: LT

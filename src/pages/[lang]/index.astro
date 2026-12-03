@@ -73,24 +73,23 @@ const articles = await Promise.all(
 	meta={message.meta}
 	switcherLabel={message.layout.languageSwitcherLabel}
 	languageName={message.layout.languageName}
+	name={profile.name}
+	links={profile.links}
+	navLabels={message.nav}
+	sections={[
+		{ id: 'experience', label: message.timeline.title },
+		{ id: 'articles', label: message.articles.title },
+	]}
 >
-	<main class="page">
+	<main class="wrap" id="top">
 		<Hero
 			name={profile.name}
+			role={profile.role}
 			links={profile.links}
 			Content={ProfileContent}
 			labels={message.hero}
 		/>
-		<Timeline items={timelineItems} title={message.timeline.title} locale={lang} />
+		<Timeline items={timelineItems} labels={message.timeline} />
 		<Articles items={articles} locale={lang} labels={message.articles} />
 	</main>
 </Layout>
-
-<style>
-
- .page { padding: 0 40px 100px; max-width: 1000px; margin: 0 auto; display: grid; row-gap: 0; }
- .page > :global(.card) { margin-top: 72px; }
- .page > :global(.hero + .card) { margin-top: 24px; }
- @media (max-width: 640px) { .page { padding: 0 24px 64px; } .page > :global(.card) { margin-top: 48px; } .page > :global(.hero + .card) { margin-top: 20px; } }
-
-</style>

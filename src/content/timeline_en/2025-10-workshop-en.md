@@ -1,4 +1,5 @@
 ---
+category: community
 lang: en
 title: 3-shake Inc.
 role: Kubernetes Hands-on Workshop (2 days)

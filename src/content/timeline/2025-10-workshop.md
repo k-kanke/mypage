@@ -1,4 +1,5 @@
 ---
+category: community
 lang: ja
 title: 株式会社スリーシェイク
 role: Kubernetesハンズオンワークショップ（2日間）

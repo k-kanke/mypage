@@ -1,4 +1,5 @@
 ---
+category: community
 lang: en
 title: CloudNative Days Winter 2026
 role: Lightning Talk Speaker

@@ -4,6 +4,7 @@ const timelineSchema = z.object({
 	role: z.string().optional(),
 	lang: z.enum(['ja', 'en']).default('ja'),
 	title: z.string(),
+	category: z.enum(['work', 'community', 'education']).default('work'),
 	from: z.coerce.string(),
 	to: z.coerce.string().optional(),
 	tags: z.array(z.string()).optional(),

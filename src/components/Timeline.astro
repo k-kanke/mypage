@@ -1,86 +1,96 @@
 ---
-const { items, title, locale = 'ja' } = Astro.props;
+const { items, labels } = Astro.props;
 
-const formatRange = (item) => {
-	if (item.to && item.to !== '') {
-		return `${item.from} – ${item.to === 'present' ? (locale === 'ja' ? '現在' : 'Present') : item.to}`;
-	}
-	return item.from;
-};
+const formatRange = (item) =>
+	item.to ? `${item.from} – ${item.to === 'present' ? labels.present : item.to}` : item.from;
+
+const groups = ['work', 'community', 'education']
+	.map((key) => ({ key, title: labels.groups[key], items: items.filter((item) => item.category === key) }))
+	.filter((group) => group.items.length);
 ---
 
-<section class="card timeline">
-	<h2>{title}</h2>
-	<ol class="timeline-list" tabindex="0" aria-label={title}>
-		{items.map((item) => (
-			<li>
-				<div class="timeline-axis" aria-hidden="true"><span></span></div>
-				<div class="experience-body">
-					<div class="experience-heading">
-						<h3>{item.title}</h3>
-						<time>{formatRange(item)}</time>
-					</div>
-					{item.role ? <p class="experience-role">{item.role}</p> : null}
-					{item.Content ? <item.Content /> : <p>{item.description}</p>}
-					{item.previews?.map((p) => (
-						<a class="link-preview" href={p.url} target="_blank" rel="noreferrer">
-							{p.image ? <img src={p.image} alt="" loading="lazy" /> : null}
-							<span class="link-preview-text">
-								<span class="link-preview-title">{p.title}</span>
-								{p.description ? <span class="link-preview-desc">{p.description}</span> : null}
-								<span class="link-preview-site">{p.siteName}</span>
-							</span>
-						</a>
-					))}
-					{item.tags?.length ? (
-						<div class="tag-list" role="list">
-							{item.tags.map((tag) => (
-								<span class="tag" role="listitem">{tag}</span>
-							))}
-						</div>
-					) : null}
-				</div>
-			</li>
+<section class="section" id="experience">
+	<h2 class="section-title">{labels.title}</h2>
+	<div class="tabs" role="tablist" aria-label={labels.title}>
+		{groups.map((group, index) => (
+			<button type="button" role="tab" id={`tab-${group.key}`} aria-controls={`panel-${group.key}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}>
+				{group.title}<span>{group.items.length}</span>
+			</button>
 		))}
-	</ol>
+	</div>
+	{groups.map((group, index) => (
+		<div role="tabpanel" id={`panel-${group.key}`} aria-labelledby={`tab-${group.key}`} tabindex="0" hidden={index !== 0}>
+			<ol>
+				{group.items.map((item) => (
+					<li class:list={{ current: item.to === 'present' }}>
+						<p class="date">{formatRange(item)}</p>
+						<div class="detail">
+							<h3>{item.title}</h3>
+							{item.role ? <p class="role">{item.role}</p> : null}
+							<div class="text"><item.Content /></div>
+							{item.previews?.map((p) => (
+								<p class="reference"><a href={p.url} target="_blank" rel="noreferrer">{p.title} ↗</a></p>
+							))}
+							{item.tags?.length ? <ul class="tags">{item.tags.map((tag) => <li>{tag}</li>)}</ul> : null}
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
 </section>
 
+<script>
+	const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('#experience [role="tab"]'));
+	const select = (selected: HTMLButtonElement) => {
+		tabs.forEach((tab) => {
+			const active = tab === selected;
+			tab.setAttribute('aria-selected', String(active));
+			tab.tabIndex = active ? 0 : -1;
+			const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
+			if (panel) panel.hidden = !active;
+		});
+	};
+	tabs.forEach((tab, index) => {
+		tab.addEventListener('click', () => select(tab));
+		tab.addEventListener('keydown', (event) => {
+			const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+			if (!step) return;
+			event.preventDefault();
+			const next = tabs[(index + step + tabs.length) % tabs.length];
+			select(next);
+			next.focus();
+		});
+	});
+</script>
+
 <style>
- .timeline-list { list-style: none; margin: 0; padding: 0 14px 0 0; width: 100%; max-height: 560px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scrollbar-color: #a8a8a8 transparent; scrollbar-width: thin; }
- .timeline-list:focus-visible { outline: 1px solid #999999; outline-offset: 6px; border-radius: 4px; }
- .timeline-list > li { display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 18px; align-items: stretch; padding: 0; }
- .timeline-axis { grid-column: 1; grid-row: 1; position: relative; }
- .timeline-axis::before { content: ''; position: absolute; left: 4px; top: 27px; bottom: -27px; width: 1px; background: #c8c8c8; }
- .timeline-axis > span { position: absolute; left: 0; top: 23px; width: 9px; height: 9px; border-radius: 50%; background: #333333; box-shadow: 0 0 0 4px #ffffff; }
- .timeline-list > li:last-child .timeline-axis::before { display: none; }
- .timeline-list > li:last-child .experience-body { margin-bottom: 0; }
- time { flex: none; padding-top: 2px; font-family: monospace; font-size: 13px; font-weight: 500; letter-spacing: .02em; color: #696969; white-space: nowrap; }
- .experience-body { grid-column: 2; grid-row: 1; min-width: 0; margin-bottom: 12px; overflow-wrap: anywhere; padding: 18px 20px; line-height: 1.6; border-radius: 10px; background: #f6f6f6; }
- .experience-role { margin: 3px 0 10px !important; font-size: 14px !important; font-weight: 600; color: #444444 !important; }
- .tag-list { gap: 6px; margin-top: 12px; }
- .tag { padding: 3px 9px; border-radius: 999px; background: #e8e8e8; font-size: 12px; font-weight: 500; line-height: 1.5; color: #535353; }
- .experience-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 2px; }
- h3 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.012em; line-height: 1.4; color: #202020; }
- .timeline-list :global(p), .timeline-list :global(ul) { margin: 0 0 6px; font-size: 14px; color: #595959; line-height: 1.75; }
- .timeline-list :global(ul) { padding-left: 20px; }
- .timeline-list :global(blockquote) { margin: 4px 0; padding-left: 12px; border-left: 2px solid #c7c7c7; }
- .experience-body > :global(:last-child) { margin-bottom: 0; }
- .link-preview { display: flex; gap: 12px; margin: 14px 0 6px; border: 1px solid #dddddd; border-radius: 7px; overflow: hidden; text-decoration: none; color: inherit; background: #ffffff; transition: border-color .2s ease, background-color .2s ease; }
- .link-preview:hover { border-color: #adadad; background: #fcfcfc; color: inherit; }
- .link-preview img { width: 128px; flex: none; object-fit: cover; }
- .link-preview-text { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px 8px 0; min-width: 0; }
- .link-preview:not(:has(img)) .link-preview-text { padding-left: 10px; }
- .link-preview-title { font-size: 14px; font-weight: 600; line-height: 1.5; color: #242424; }
- .link-preview-desc { font-size: 13px; color: #626262; line-height: 1.55; }
- .link-preview-site { font-size: 12px; color: #707070; }
- @media (max-width: 640px) {
-  .link-preview { flex-direction: column; }
-  .link-preview img { width: 100%; height: 140px; }
-  .link-preview-text { padding: 0 10px 8px; }
-  .timeline-list { max-height: 520px; padding-right: 8px; }
-  .timeline-list > li { column-gap: 14px; }
-  .experience-heading { flex-direction: column; align-items: flex-start; gap: 2px; }
-  .experience-body { padding: 16px; }
-  h3 { font-size: 18px; }
- }
+	.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+	.tabs button { display: flex; align-items: center; gap: 8px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+	.tabs button:hover { border-color: var(--accent); }
+	.tabs button[aria-selected='true'] { border-color: var(--text); background: var(--text); color: var(--bg); }
+	.tabs span { font: 11px var(--mono); opacity: .7; }
+	[role='tabpanel'] { max-height: 520px; overflow-y: auto; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; border-block: 1px solid var(--line); }
+	[role='tabpanel']:focus-visible { outline-offset: 2px; }
+	ol { margin: 0; padding: 0; list-style: none; }
+	ol > li:last-child { border-bottom: 0; }
+	ol > li { border-bottom: 1px solid var(--line); }
+	ol > li { display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 20px; padding: 18px 8px; }
+	.date { margin: 2px 0 0; color: var(--muted); font: 12px/1.7 var(--mono); }
+	.current .date { color: var(--accent); font-weight: 600; }
+	.detail { min-width: 0; overflow-wrap: anywhere; }
+	h3 { margin: 0; font-size: 16px; line-height: 1.5; }
+	.role { margin: 2px 0 0; font-size: 13px; font-weight: 600; }
+	.text { color: var(--muted); font-size: 13.5px; line-height: 1.85; }
+	.text :global(p), .text :global(ul), .text :global(blockquote) { margin: 6px 0 0; }
+	.text :global(ul) { padding-left: 20px; }
+	.reference { margin: 4px 0 0; font-size: 13px; line-height: 1.7; }
+	.reference a { text-decoration-color: var(--accent); }
+	.reference a:hover { color: var(--accent); }
+	.detail .tags { margin-top: 10px; }
+	@media (max-width: 800px) {
+		.tabs { gap: 6px; }
+		.tabs button { padding: 6px 12px; font-size: 12px; }
+		ol > li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 4px; }
+	}
 </style>

@@ -1,6 +1,6 @@
 ---
 lang: en
-title: UPGRADE Ltd.
+title: AI Startup
 role: Intern
 from: "2024.11"
 to: "2025.6"

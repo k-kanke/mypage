@@ -21,6 +21,7 @@ event: # e.g. make event 2026.02 internship
 	'---' \
 	'lang: ja' \
 	'title: タイトル' \
+	'category: community # work | community | education' \
 	"from: \"$(DATE)\"" \
 	'to: ""' \
 	'tags:' \
@@ -33,6 +34,7 @@ event: # e.g. make event 2026.02 internship
 	'---' \
 	'lang: en' \
 	'title: Title' \
+	'category: community # work | community | education' \
 	"from: \"$(DATE)\"" \
 	'to: ""' \
 	'tags:' \
