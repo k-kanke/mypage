@@ -24,6 +24,7 @@ export type Messages = {
 		title: string;
 		groups: Record<'work' | 'community' | 'education', string>;
 		present: string;
+		scrollHint: string;
 	};
 	articles: {
 		title: string;
@@ -58,6 +59,7 @@ export const messages: Record<Locale, Messages> = {
 			title: 'Experience',
 			groups: { work: 'インターン', community: '登壇・受賞・イベント', education: '学歴' },
 			present: '現在',
+			scrollHint: 'スクロールで続きを見る',
 		},
 		articles: {
 			title: 'Articles',
@@ -90,6 +92,7 @@ export const messages: Record<Locale, Messages> = {
 			title: 'Experience',
 			groups: { work: 'Internships', community: 'Talks, awards & events', education: 'Education' },
 			present: 'Present',
+			scrollHint: 'Scroll for more',
 		},
 		articles: {
 			title: 'Articles',

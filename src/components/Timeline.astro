@@ -45,10 +45,25 @@ const groups = ['work', 'community', 'education']
 			</ol>
 		</div>
 	))}
+	<p class="scroll-hint" aria-hidden="true">{labels.scrollHint}<span>↓</span></p>
 </section>
 
 <script>
 	const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('#experience [role="tab"]'));
+	const panels = Array.from(document.querySelectorAll<HTMLElement>('#experience [role="tabpanel"]'));
+	const hint = document.querySelector('#experience .scroll-hint');
+	// 表示中のパネルに続きがあるときだけ、下端のフェードと案内を出す
+	const update = () => {
+		panels.forEach((panel) => {
+			if (panel.hidden) return;
+			const more = panel.scrollHeight - panel.clientHeight - panel.scrollTop > 4;
+			panel.classList.toggle('more', more);
+			hint?.classList.toggle('visible', more);
+		});
+	};
+	panels.forEach((panel) => panel.addEventListener('scroll', update, { passive: true }));
+	window.addEventListener('resize', update);
+	window.addEventListener('load', update);
 	const select = (selected: HTMLButtonElement) => {
 		tabs.forEach((tab) => {
 			const active = tab === selected;
@@ -57,6 +72,7 @@ const groups = ['work', 'community', 'education']
 			const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
 			if (panel) panel.hidden = !active;
 		});
+		update();
 	};
 	tabs.forEach((tab, index) => {
 		tab.addEventListener('click', () => select(tab));
@@ -69,6 +85,7 @@ const groups = ['work', 'community', 'education']
 			next.focus();
 		});
 	});
+	update();
 </script>
 
 <style>
@@ -77,7 +94,19 @@ const groups = ['work', 'community', 'education']
 	.tabs button:hover { border-color: var(--accent); }
 	.tabs button[aria-selected='true'] { border-color: var(--text); background: var(--text); color: var(--bg); }
 	.tabs span { font: 11px var(--mono); opacity: .7; }
-	[role='tabpanel'] { max-height: 520px; overflow-y: auto; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; border-block: 1px solid var(--line); }
+	[role='tabpanel'] { max-height: 520px; overflow-y: auto; padding-right: 14px; border-top: 1px solid var(--line); }
+	[role='tabpanel'].more { -webkit-mask-image: linear-gradient(#000 calc(100% - 96px), transparent); mask-image: linear-gradient(#000 calc(100% - 96px), transparent); }
+	[role='tabpanel']::-webkit-scrollbar { width: 4px; }
+	[role='tabpanel']::-webkit-scrollbar-track { background: var(--line); border-radius: 4px; }
+	[role='tabpanel']::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+	@supports not selector(::-webkit-scrollbar) {
+		[role='tabpanel'] { scrollbar-width: thin; scrollbar-color: var(--accent) var(--line); }
+	}
+	.scroll-hint { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 12px 0 0; color: var(--muted); font-size: 12px; visibility: hidden; }
+	.scroll-hint.visible { visibility: visible; }
+	.scroll-hint span { color: var(--accent); animation: nudge 1.6s ease-in-out infinite; }
+	@keyframes nudge { 50% { transform: translateY(4px); } }
+	@media (prefers-reduced-motion: reduce) { .scroll-hint span { animation: none; } }
 	[role='tabpanel']:focus-visible { outline-offset: 2px; }
 	ol { margin: 0; padding: 0; list-style: none; }
 	ol > li:last-child { border-bottom: 0; }
