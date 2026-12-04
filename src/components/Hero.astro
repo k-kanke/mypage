@@ -93,8 +93,14 @@ const icons = {
 	.lead :global(p) { margin: 0 0 14px; }
 	.lead :global(p:last-child) { margin: 0; font-weight: 600; }
 	@media (max-width: 800px) {
-		.hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 48px; }
-		figure { max-width: 300px; justify-self: start; }
-		.about { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 32px; }
+		.hero { grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding-top: 32px; }
+		.intro { display: contents; }
+		.eyebrow, .facts, .actions, .about { grid-column: 1 / -1; }
+		.eyebrow { margin-bottom: 16px; }
+		h1 { grid-column: 1; grid-row: 2; align-self: center; margin: 0; }
+		figure { grid-column: 2; grid-row: 2; width: 112px; height: 112px; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; }
+		img { height: 100%; border-radius: 0; object-position: 50% 75%; }
+		.facts { margin: 20px 0 28px; }
+		.about { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 40px; padding-top: 32px; }
 	}
 </style>
