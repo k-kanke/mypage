@@ -15,6 +15,7 @@ const profileSchema = z.object({
 	lang: z.enum(['ja', 'en']).default('ja'),
 	name: z.string(),
 	role: z.string(),
+	hobbies: z.string().optional(),
 	links: z
 		.array(
 			z.object({

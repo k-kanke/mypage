@@ -11,7 +11,8 @@ export type Messages = {
 	};
 	hero: {
 		eyebrow: string;
-		headline: string[];
+		affiliation: string;
+		hobbies: string;
 		primaryAction: string;
 		linksAriaLabel: string;
 	};
@@ -35,8 +36,8 @@ export type Messages = {
 export const messages: Record<Locale, Messages> = {
 	ja: {
 		meta: {
-			title: 'k-kanke | Portfolio',
-			description: 'k-kankeのプロフィール、経歴、技術記事。',
+			title: 'kanke | Portfolio',
+			description: 'kankeのプロフィール、経歴、技術記事。',
 		},
 		layout: {
 			languageSwitcherLabel: '言語切り替え',
@@ -47,7 +48,8 @@ export const messages: Record<Locale, Messages> = {
 		},
 		hero: {
 			eyebrow: 'Backend / Cloud Infrastructure',
-			headline: ['ソフトウェアで、', '人と組織の', '選択肢を増やす。'],
+			affiliation: '所属',
+			hobbies: '趣味',
 			primaryAction: '経歴を見る',
 			linksAriaLabel: 'リンク',
 		},
@@ -66,8 +68,8 @@ export const messages: Record<Locale, Messages> = {
 	},
 	en: {
 		meta: {
-			title: 'k-kanke | Portfolio',
-			description: 'Profile, experience and writing by k-kanke.',
+			title: 'kanke | Portfolio',
+			description: 'Profile, experience and writing by kanke.',
 		},
 		layout: {
 			languageSwitcherLabel: 'Language switcher',
@@ -78,7 +80,8 @@ export const messages: Record<Locale, Messages> = {
 		},
 		hero: {
 			eyebrow: 'Backend / Cloud Infrastructure',
-			headline: ['Expanding what ', 'people and organizations ', 'can do, through software.'],
+			affiliation: 'Affiliation',
+			hobbies: 'Interests',
 			primaryAction: 'View experience',
 			linksAriaLabel: 'Links',
 		},
