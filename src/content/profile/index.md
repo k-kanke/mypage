@@ -13,6 +13,12 @@ links:
   - label: LinkedIn
     url: https://www.linkedin.com/in/k-kanke/
     icon: linkedin
+  - label: はてなブログ
+    url: https://k-kanke.hatenablog.com/
+    icon: hatena
+  - label: Speaker Deck
+    url: https://speakerdeck.com/kanke22
+    icon: speakerdeck
 ---
 
 中学2年のときに兄に勧められた本の影響で、AIをはじめとする技術領域に興味をもち、高校2年で初めてプログラミングに触れました。

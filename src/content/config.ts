@@ -21,7 +21,7 @@ const profileSchema = z.object({
 			z.object({
 				label: z.string(),
 				url: z.string().url(),
-				icon: z.enum(['github', 'x', 'web', 'linkedin']),
+				icon: z.enum(['github', 'x', 'web', 'linkedin', 'hatena', 'speakerdeck']),
 			}),
 		)
 		.default([]),

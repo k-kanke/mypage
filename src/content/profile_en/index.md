@@ -13,6 +13,12 @@ links:
   - label: LinkedIn
     url: https://www.linkedin.com/in/k-kanke/
     icon: linkedin
+  - label: Hatena Blog
+    url: https://k-kanke.hatenablog.com/
+    icon: hatena
+  - label: Speaker Deck
+    url: https://speakerdeck.com/kanke22
+    icon: speakerdeck
 ---
 
 A book my older brother recommended in my second year of junior high school sparked my interest in AI and technology. I first tried programming in my second year of high school.
