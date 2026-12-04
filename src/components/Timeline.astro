@@ -93,7 +93,7 @@ const groups = ['work', 'community', 'education']
 	.text :global(ul) { padding-left: 20px; }
 	.preview { display: flex; max-width: 640px; margin-top: 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-decoration: none; }
 	.preview:hover { border-color: var(--accent); }
-	.preview img { flex: none; width: 168px; align-self: stretch; object-fit: cover; }
+	.preview img { flex: none; width: 192px; aspect-ratio: 1.91 / 1; align-self: center; object-fit: contain; background: #fff; }
 	.preview-text { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 10px 14px; }
 	.preview-title, .preview-desc { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 	.preview-title { font-size: 13px; font-weight: 600; line-height: 1.55; }
