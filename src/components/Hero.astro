@@ -83,15 +83,16 @@ const icons = {
 	.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 72px 56px; align-items: center; padding-top: 80px; }
 	.title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin: 0 0 12px; }
 	.eyebrow, .about-label { margin: 0; color: var(--accent); font: 700 clamp(20px, 2.4vw, 26px)/1.4 var(--mono); letter-spacing: .02em; }
-	h1 { margin: 0; font-size: clamp(48px, 7vw, 80px); font-weight: 700; line-height: 1.15; letter-spacing: -.04em; }
+	h1 { margin: 0; font-size: clamp(48px, 7vw, 80px); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
+	.facts dt::after { content: ':'; }
 	.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 20px; margin: 24px 0 36px; font-size: 14px; line-height: 1.8; }
 	dt { color: var(--muted); }
 	dd { margin: 0; }
 	.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-	.primary { padding: 11px 22px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 600; text-decoration: none; }
+	.primary { padding: 11px 22px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 600; text-decoration: none; }
 	.primary:hover { filter: brightness(1.08); }
 	.icon-links { display: flex; gap: 8px; }
-	.icon-links a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); transition: color .2s, border-color .2s; }
+	.icon-links a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); transition: color .2s, border-color .2s; }
 	.icon-links a:hover { color: var(--accent); border-color: var(--accent); }
 	svg { fill: currentColor; }
 	figure { width: 100%; max-width: 340px; justify-self: end; margin: 0; }
@@ -99,6 +100,7 @@ const icons = {
 	.about { grid-column: 1 / -1; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding-top: 48px; border-top: 1px solid var(--line); }
 	.about-label { margin-top: 2px; }
 	.eyebrow::before { content: '$'; margin-right: .6em; opacity: .55; }
+	.about-label::before { content: '#'; margin-right: .5em; opacity: .55; }
 	.lead { max-width: 720px; line-height: 2.1; }
 	.lead :global(p) { margin: 0 0 14px; }
 	.lead :global(p:last-child) { margin: 0; font-weight: 600; }

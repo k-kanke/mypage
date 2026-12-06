@@ -90,7 +90,7 @@ const groups = ['work', 'community', 'education']
 
 <style>
 	.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-	.tabs button { display: flex; align-items: center; gap: 8px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+	.tabs button { display: flex; align-items: center; gap: 8px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
 	.tabs button:hover { border-color: var(--accent); }
 	.tabs button[aria-selected='true'] { border-color: var(--text); background: var(--text); color: var(--bg); }
 	.tabs span { font: 11px var(--mono); opacity: .7; }
@@ -110,7 +110,7 @@ const groups = ['work', 'community', 'education']
 	[role='tabpanel']:focus-visible { outline-offset: 2px; }
 	ol { margin: 0; padding: 0; list-style: none; }
 	ol > li:last-child { border-bottom: 0; }
-	ol > li { border-bottom: 1px solid var(--line); }
+	ol > li { border-bottom: 1px dashed var(--line); }
 	ol > li { display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 20px; padding: 18px 8px; }
 	.date { margin: 2px 0 0; color: var(--muted); font: 12px/1.7 var(--mono); }
 	.current .date { color: var(--accent); font-weight: 600; }
@@ -120,7 +120,7 @@ const groups = ['work', 'community', 'education']
 	.text { color: var(--muted); font-size: 13.5px; line-height: 1.85; }
 	.text :global(p), .text :global(ul), .text :global(blockquote) { margin: 6px 0 0; }
 	.text :global(ul) { padding-left: 20px; }
-	.preview { display: flex; height: 104px; max-width: 640px; margin-top: 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-decoration: none; }
+	.preview { display: flex; height: 104px; max-width: 640px; margin-top: 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); text-decoration: none; }
 	.preview:hover { border-color: var(--accent); }
 	.preview img { flex: none; width: 192px; height: 100%; object-fit: cover; }
 	.preview-text { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 10px 14px; }
