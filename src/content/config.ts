@@ -16,6 +16,7 @@ const profileSchema = z.object({
 	name: z.string(),
 	role: z.string(),
 	hobbies: z.string().optional(),
+	techInterests: z.string().optional(),
 	links: z
 		.array(
 			z.object({

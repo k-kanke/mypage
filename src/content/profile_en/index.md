@@ -3,6 +3,7 @@ lang: en
 name: kanke
 role: Third-year student, College of Engineering Science, Yokohama National University
 hobbies: Mountaineering, watching M.League and the Premier League, tinkering with infrastructure
+techInterests: Go, Kubernetes, Terraform, home server
 links:
   - label: GitHub
     url: https://github.com/k-kanke

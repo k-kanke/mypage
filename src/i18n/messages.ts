@@ -13,6 +13,7 @@ export type Messages = {
 		eyebrow: string;
 		affiliation: string;
 		hobbies: string;
+		techInterests: string;
 		primaryAction: string;
 		linksAriaLabel: string;
 	};
@@ -48,9 +49,10 @@ export const messages: Record<Locale, Messages> = {
 			},
 		},
 		hero: {
-			eyebrow: 'Backend / Cloud Infrastructure',
+			eyebrow: 'Product Engineer',
 			affiliation: '所属',
 			hobbies: '趣味',
+			techInterests: '興味ある技術',
 			primaryAction: '経歴を見る',
 			linksAriaLabel: 'リンク',
 		},
@@ -81,9 +83,10 @@ export const messages: Record<Locale, Messages> = {
 			},
 		},
 		hero: {
-			eyebrow: 'Backend / Cloud Infrastructure',
+			eyebrow: 'Product Engineer',
 			affiliation: 'Affiliation',
 			hobbies: 'Interests',
+			techInterests: 'Tech interests',
 			primaryAction: 'View experience',
 			linksAriaLabel: 'Links',
 		},

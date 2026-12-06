@@ -3,6 +3,7 @@ lang: ja
 name: kanke
 role: 横浜国立大学 理工学部 3年
 hobbies: 登山、Mリーグ観戦、プレミアリーグ観戦、インフラを触ること
+techInterests: Go、Kubernetes、Terraform、自宅サーバ
 links:
   - label: GitHub
     url: https://github.com/k-kanke
