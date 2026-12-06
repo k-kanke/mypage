@@ -96,12 +96,12 @@ const icons = {
 	.icon-links a:hover { color: var(--accent); border-color: var(--accent); }
 	svg { fill: currentColor; }
 	figure { width: 100%; max-width: 340px; justify-self: end; margin: 0; }
-	img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 70%; border-radius: var(--radius); }
-	.about { grid-column: 1 / -1; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding-top: 48px; border-top: 1px solid var(--line); }
+	img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 68%; border-radius: var(--radius); }
+	.about { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 	.about-label { margin-top: 2px; }
 	.eyebrow::before { content: '$'; margin-right: .6em; opacity: .55; }
 	.about-label::before { content: '#'; margin-right: .5em; opacity: .55; }
-	.lead { max-width: 720px; line-height: 2.1; }
+	.lead { max-width: 920px; line-height: 2.1; }
 	.lead :global(p) { margin: 0 0 14px; }
 	.lead :global(p:last-child) { margin: 0; font-weight: 600; }
 	@media (max-width: 800px) {
@@ -113,7 +113,7 @@ const icons = {
 		figure { grid-column: 2; grid-row: 1; width: 112px; height: 112px; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; }
 		img { height: 100%; border-radius: 0; object-position: 50% 75%; }
 		.facts { margin: 20px 0 28px; }
-		.about { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 40px; padding-top: 32px; }
+		.about { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 48px; }
 		.about-label { margin: 0; }
 	}
 </style>
