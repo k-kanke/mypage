@@ -1,6 +1,6 @@
 ---
 lang: en
-name: kanke
+name: Kotaro Kanke
 role: Third-year student, College of Engineering Science, Yokohama National University
 hobbies: Mountaineering, watching M.League and the Premier League, tinkering with infrastructure
 techInterests: Go, Kubernetes, Terraform, home server
